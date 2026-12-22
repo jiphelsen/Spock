@@ -106,7 +106,7 @@ r_enclave:
     #a3 is in t3 if data section
     #saving ra for after pmp calls 
 
-    addi sp, sp, -8
+    addi sp, sp, -16
     sd ra, 0(sp) 
 
     # for now opening up the uart : 
@@ -172,7 +172,7 @@ r_enclave:
 
     #restoring ra
     ld ra, 0(sp)    
-    addi sp, sp, 8      
+    addi sp, sp, 16      
     
     #restoring args
     mv a0,t4
@@ -497,7 +497,7 @@ make_enclave_sm_call:
 	j end	
 
 set_untrusted_pmp:
-    addi sp, sp, -8
+    addi sp, sp, -16
     sd ra, 0(sp) 
 
     # for now opening up the uart : 
@@ -529,7 +529,7 @@ set_untrusted_pmp:
     call set_pmp_tor
 
     ld ra, 0(sp)
-    addi sp, sp, 8
+    addi sp, sp, 16
     ret
 j end
 
